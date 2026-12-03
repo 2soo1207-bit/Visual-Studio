@@ -1,0 +1,177 @@
+:root[data-scene='ikebana'] { color-scheme: light; background: #f5f4ef; }
+[data-scene='ikebana'] .scene-tabs { top: 0; left: 0; right: 0; height: 43px; transform: none; justify-content: center; padding: 0; gap: 24px; border: 0; border-bottom: 1px solid #deded5; border-radius: 0; background: #eeeee7; box-shadow: none; backdrop-filter: none; }
+[data-scene='ikebana'] .scene-tabs button { min-width: 0; padding: 0 8px; font-size: 10px; color: #8a8b7f; border: 0; border-radius: 0; box-shadow: none; }
+[data-scene='ikebana'] .scene-tabs button[aria-selected='true'] { color: #343e2d; background: none; border-bottom: 2px solid #4b573e; }
+[data-scene='ikebana'] .scene-tabs button:hover { color: #263424; }
+.ike-room { --ike-ink: #323a30; --ike-muted: #8a8c7d; --ike-border: #dddfd3; --ike-paper: #f6f6ef; position: relative; width: 100%; height: 100svh; padding-top: 43px; color: var(--ike-ink); background: var(--ike-paper); overflow: hidden; display: flex; flex-direction: column; font-size: 11px; }
+.ike-room button { cursor: pointer; color: inherit; }
+.ike-room button:disabled { opacity: .28; cursor: default; }
+.ike-room button:focus-visible, .ike-room input:focus-visible { outline: 2px solid #879774; outline-offset: 3px; }
+.ike-room svg { width: 19px; height: 19px; flex-shrink: 0; }
+.ike-header { height: 86px; flex: 0 0 86px; padding: 0 30px; border-bottom: 1px solid var(--ike-border); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.ike-wordmark { display: flex; align-items: center; gap: 20px; font-family: Georgia, 'Times New Roman', serif; font-size: 30px; letter-spacing: 5px; font-weight: 400; }
+.ike-wordmark > span { color: #929582; font-family: serif; letter-spacing: 5px; font-size: 13px; border-left: 1px solid var(--ike-border); padding-left: 20px; }
+.ike-toolbar { display: flex; align-items: center; gap: 6px; }
+.ike-toolbar button { display: flex; gap: 8px; align-items: center; justify-content: center; background: none; border: 1px solid transparent; border-radius: 2px; min-height: 36px; padding: 8px 11px; font-size: 10px; }
+.ike-toolbar button:hover { background: #e9ebe0; }
+.ike-history { display: flex; margin-right: 12px; padding-right: 14px; border-right: 1px solid var(--ike-border); }
+.ike-history button { width: 36px; padding: 6px; }
+.ike-toolbar .ike-save { background: #424e37; color: #fff; padding: 10px 16px; margin-left: 9px; }
+.ike-toolbar .ike-save:hover { background: #2d3926; }
+.ike-workspace { flex: 1; min-height: 0; display: grid; grid-template-columns: 244px minmax(0, 1fr) 236px; }
+.ike-library { border-right: 1px solid var(--ike-border); overflow: auto; scrollbar-width: thin; scrollbar-color: #c3c6b6 transparent; }
+.ike-library-tabs { position: sticky; top: 0; z-index: 2; display: flex; padding: 0 19px; border-bottom: 1px solid var(--ike-border); background: var(--ike-paper); gap: 24px; }
+.ike-library-tabs button { padding: 20px 0 16px; border: 0; border-bottom: 2px solid transparent; background: none; color: #919482; font-size: 12px; }
+.ike-library-tabs button[aria-selected='true'] { border-color: #4b573e; color: #323e2d; }
+.ike-library-tabs small { font-size: 9px; margin-left: 6px; font-weight: 400; }
+.ike-categories { display: flex; flex-wrap: wrap; gap: 5px 12px; padding: 17px 19px 14px; }
+.ike-categories button { background: none; border: 0; border-bottom: 1px solid transparent; padding: 3px 0; color: #919482; font-size: 9px; letter-spacing: .2px; }
+.ike-categories button[aria-pressed='true'] { color: #48513b; border-color: #7f8b6d; }
+.ike-catalog, .ike-vase-catalog { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 10px; padding: 5px 17px 24px; }
+.ike-vase-catalog { padding-top: 20px; gap: 22px 10px; }
+.ike-card { min-width: 0; border: 0; padding: 0; background: none; text-align: left; }
+.ike-card-image { height: 123px; position: relative; display: block; background: #e9e9df; border: 1px solid transparent; transition: background .2s, border .2s; }
+.ike-card img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.ike-card img:not([src]) { visibility: hidden; }
+.ike-card:hover .ike-card-image { background: #e2e5d7; }
+.ike-vase[aria-pressed='true'] .ike-card-image { border-color: #879276; background: #e5e8dc; }
+.ike-add { position: absolute; bottom: 5px; right: 5px; width: 21px; height: 21px; color: #68735a; background: #f9faf2d6; display: grid; place-items: center; opacity: 0; transition: opacity .2s; }
+.ike-add svg { width: 12px; height: 12px; }
+.ike-card:hover .ike-add, .ike-card:focus-visible .ike-add { opacity: 1; }
+.ike-card-name { display: flex; justify-content: space-between; align-items: center; padding-top: 8px; font-size: 10px; color: #555e49; }
+.ike-card-name small { font-size: 8px; color: #9a9f8c; font-variant-numeric: tabular-nums; }
+.ike-material { display: block; font-size: 8px; margin-top: 4px; color: #929785; }
+.ike-center { min-width: 0; min-height: 0; display: flex; flex-direction: column; background: #e3d7c3; }
+.ike-stage { position: relative; flex: 1; min-height: 0; touch-action: none; overflow: hidden; outline: none; }
+.ike-stage:focus-visible { box-shadow: inset 0 0 0 1px #778c6699; }
+.ike-stage canvas { width: 100%; height: 100%; cursor: grab; }
+.ike-stage.is-dragging canvas { cursor: grabbing; }
+.ike-stage-meta { position: absolute; top: 25px; left: 27px; right: 27px; display: flex; justify-content: space-between; pointer-events: none; color: #5c675895; font-size: 8px; letter-spacing: 1.5px; }
+.ike-stage-meta b { font-weight: 400; padding-left: 8px; }
+.ike-view-label { font-size: 7px; }
+.ike-stage-instruction { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; color: #6a6d5c; font-size: 9px; letter-spacing: .7px; pointer-events: none; }
+.ike-stage-footer { height: 58px; flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 24px; background: var(--ike-paper); border-top: 1px solid var(--ike-border); }
+.ike-backgrounds { display: flex; align-items: center; gap: 7px; }
+.ike-backgrounds button { background: var(--swatch); border: 1px solid #00000018; width: 17px; height: 17px; border-radius: 50%; padding: 0; }
+.ike-backgrounds button[aria-pressed='true'] { outline: 1px solid #737e62; outline-offset: 3px; margin: 0 3px; }
+.ike-background-name { font-size: 8px; color: #7c816e; margin-left: 6px; }
+.ike-view-control { display: flex; align-items: center; gap: 9px; font-size: 9px; color: #7c816e; white-space: nowrap; }
+.ike-room .ike-view-control input { width: 66px; }
+.ike-resolution { font-size: 7px; letter-spacing: 1px; color: #8c917e; white-space: nowrap; }
+.ike-camera-tools { display: flex; align-items: center; gap: 12px; }
+.ike-fit { width: 25px; height: 25px; display: grid; place-items: center; border: 0; background: none; padding: 4px; color: #7c816e; }
+.ike-fit svg { width: 15px; height: 15px; }
+.ike-inspector { border-left: 1px solid var(--ike-border); padding: 23px 22px 15px; overflow: auto; scrollbar-width: thin; display: flex; flex-direction: column; }
+.ike-inspector-heading, .ike-layers-heading { display: flex; justify-content: space-between; gap: 15px; font-size: 8px; letter-spacing: 1.6px; color: #929983; }
+.ike-selected-number { color: #535f43; }
+.ike-empty-selection { min-height: 323px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: #7c856d; font-size: 11px; }
+.ike-empty-selection small { font-size: 9px; color: #a0a58f; }
+.ike-selection-title { display: flex; align-items: baseline; justify-content: space-between; gap: 5px; margin: 20px 0 25px; }
+.ike-selection-title h2 { margin: 0; font-size: 17px; font-weight: 400; letter-spacing: -.6px; }
+.ike-selection-title > span { font-size: 7px; letter-spacing: 1px; color: #9da48d; }
+.ike-control { display: block; margin-bottom: 18px; }
+.ike-control > span { display: flex; align-items: center; justify-content: space-between; color: #6e7860; font-size: 10px; margin-bottom: 8px; }
+.ike-control output { font-size: 10px; font-variant-numeric: tabular-nums; color: #8b937c; }
+.ike-room input[type='range'] { display: block; width: 100%; height: 3px; margin: 0; appearance: none; background: #d4d9c8; border-radius: 0; accent-color: #74835f; cursor: pointer; touch-action: pan-y; }
+.ike-room input[type='range']::-webkit-slider-thumb { appearance: none; width: 10px; height: 10px; border-radius: 50%; background: #788665; border: 2px solid var(--ike-paper); box-shadow: 0 0 0 1px #879473; }
+.ike-room input[type='range']::-moz-range-thumb { width: 7px; height: 7px; border-radius: 50%; background: #788665; border: 2px solid var(--ike-paper); }
+.ike-position-fields { display: flex; gap: 12px; border-top: 1px solid var(--ike-border); padding-top: 15px; margin-top: 24px; }
+.ike-position-fields label { display: flex; gap: 8px; align-items: center; font-size: 9px; color: #939b85; min-width: 0; }
+.ike-position-fields input { width: 100%; min-width: 0; border: 1px solid #dde0d3; color: #626e52; font: inherit; font-size: 10px; padding: 5px 2px 5px 5px; background: transparent; border-radius: 0; }
+.ike-object-actions { display: flex; gap: 8px; margin: 17px 0 25px; }
+.ike-object-actions button { flex: 1; display: flex; gap: 7px; align-items: center; justify-content: center; border: 1px solid var(--ike-border); border-radius: 2px; padding: 7px; font-size: 9px; background: none; color: #748063; }
+.ike-object-actions button:hover { background: #e8ebdf; }
+.ike-object-actions svg { width: 13px; height: 13px; }
+.ike-layers-heading { border-top: 1px solid var(--ike-border); padding-top: 21px; }
+.ike-layer-list { margin-top: 12px; max-height: 180px; overflow: auto; flex-shrink: 0; scrollbar-width: thin; }
+.ike-layer-list button { width: 100%; display: flex; align-items: center; gap: 9px; border: 0; padding: 8px 6px; color: #737e63; font-size: 9px; background: none; text-align: left; }
+.ike-layer-list button[aria-pressed='true'] { background: #e7ebde; color: #425336; }
+.ike-layer-list i { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+.ike-layer-list small { margin-left: auto; color: #a3aa92; font-size: 8px; }
+.ike-autosave { margin-top: auto; padding-top: 25px; color: #a0a78e; font-size: 8px; }
+.ike-loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column; text-align: center; gap: 14px; background: #e3d7c3; color: #6b775c; font-size: 12px; z-index: 3; line-height: 2; }
+.ike-loading button { background: #f5f5eb; color: #4b583d; border: 1px solid #b5bca8; padding: 6px 15px; }
+.ike-handles { position: absolute; inset: 0; pointer-events: none; color: #718064; }
+.ike-handle-line { position: absolute; inset: 0; width: 100% !important; height: 100% !important; opacity: .45; }
+.ike-handles button { position: absolute; width: 27px; height: 27px; border: 1px solid #869b70; background: #f6f8edeb; color: #596f44; border-radius: 50%; transform: translate(-50%, -50%); padding: 6px; pointer-events: auto; touch-action: none; box-shadow: 0 2px 8px #26301d12; }
+.ike-handles button svg { width: 13px; height: 13px; }
+.ike-handles .ike-base-handle { width: 12px; height: 12px; border: 2px solid #f7f7ed; padding: 0; background: #758766; box-shadow: 0 0 0 1px #758766; cursor: move; }
+.ike-rotate-handle { cursor: crosshair; }
+.ike-length-handle { cursor: ns-resize; }
+.ike-preview-exit { position: absolute; top: 22px; right: 24px; display: flex; align-items: center; gap: 8px; border: 1px solid #b4bba5; border-radius: 2px; background: #f6f7ece6; padding: 9px 13px; color: #536442; font-size: 10px; }
+.ike-preview-exit svg { width: 14px; height: 14px; }
+.ike-room.is-preview .ike-library, .ike-room.is-preview .ike-inspector, .ike-room.is-preview .ike-stage-instruction, .ike-room.is-preview .ike-stage-meta { display: none; }
+.ike-room.is-preview .ike-workspace { grid-template-columns: 1fr; }
+.ike-reset-dialog { background: #f6f6ef; border: 1px solid #d5d9ca; border-radius: 0; color: #4b583f; padding: 30px; width: 330px; max-width: calc(100% - 30px); }
+.ike-reset-dialog::backdrop { background: #24291e66; backdrop-filter: blur(4px); }
+.ike-reset-dialog h2 { font-size: 18px; font-weight: 400; margin: 0 0 14px; }
+.ike-reset-dialog p { font-size: 11px; color: #8a927b; line-height: 1.9; margin: 0 0 25px; }
+.ike-reset-dialog form > div { display: flex; justify-content: flex-end; gap: 8px; }
+.ike-reset-dialog button { border: 1px solid #d4d9c9; background: none; padding: 9px 19px; color: #5e6c4f; font-size: 11px; cursor: pointer; }
+.ike-reset-dialog .ike-confirm { background: #47563a; color: #fff; border-color: #47563a; }
+@media (max-width: 1150px) {
+  .ike-workspace { grid-template-columns: 202px minmax(0, 1fr) 208px; }
+  .ike-card-image { height: 108px; }
+  .ike-inspector { padding: 23px 16px 15px; }
+  .ike-stage-footer { padding: 0 17px; }
+  .ike-resolution { display: none; }
+  .ike-header { padding: 0 22px; }
+}
+@media (max-width: 800px) {
+  .ike-room { overflow-y: auto; }
+  [data-scene='ikebana'] .scene-tabs { gap: 3px; justify-content: space-evenly; }
+  [data-scene='ikebana'] .scene-tabs button { font-size: 9px; padding: 0 5px; gap: 4px; }
+  [data-scene='ikebana'] .scene-tabs button > span { font-size: 14px; }
+  [data-scene='ikebana'] .tab-cone { width: 12px; height: 17px; }
+  .ike-header { flex-basis: 65px; height: 65px; padding: 0 15px; gap: 8px; }
+  .ike-wordmark { font-size: 23px; letter-spacing: 3px; }
+  .ike-wordmark > span { display: none; }
+  .ike-toolbar { gap: 1px; }
+  .ike-toolbar button { padding: 8px; width: 33px; }
+  .ike-toolbar button > span { display: none; }
+  .ike-toolbar .ike-save { padding: 8px; margin-left: 4px; }
+  .ike-history { margin: 0 3px 0 0; padding: 0 4px 0 0; }
+  .ike-history button { width: 29px; padding: 5px; }
+  .ike-toolbar svg { width: 17px; height: 17px; }
+  .ike-workspace { display: flex; flex-direction: column; flex: none; min-height: calc(100svh - 108px); }
+  .ike-center { order: 0; height: clamp(400px, 64svh, 630px); flex-shrink: 0; }
+  .ike-stage-meta { top: 18px; left: 18px; right: 18px; }
+  .ike-stage-footer { height: 48px; }
+  .ike-stage-instruction { bottom: 14px; font-size: 8px; }
+  .ike-library { order: 1; overflow: visible; border-right: 0; border-top: 1px solid var(--ike-border); }
+  .ike-library-tabs { position: static; padding: 0 18px; }
+  .ike-library-tabs button { padding: 15px 0 11px; }
+  .ike-categories { flex-wrap: nowrap; overflow-x: auto; padding: 12px 18px 8px; gap: 20px; }
+  .ike-categories button { white-space: nowrap; font-size: 10px; }
+  .ike-catalog, .ike-vase-catalog { display: flex; gap: 12px; overflow-x: auto; padding: 10px 18px 20px; }
+  .ike-card { flex: 0 0 99px; }
+  .ike-card-image { height: 124px; }
+  .ike-add { opacity: 1; }
+  .ike-inspector { order: 2; border-left: 0; border-top: 1px solid var(--ike-border); overflow: visible; padding: 20px; }
+  .ike-sliders { display: grid; grid-template-columns: 1fr 1fr; gap: 0 26px; }
+  .ike-control { margin-bottom: 25px; }
+  .ike-control > span { margin-bottom: 14px; }
+  .ike-position-fields { margin-top: 0; }
+  .ike-empty-selection { min-height: 100px; }
+  .ike-layer-list { max-height: 170px; }
+  .ike-room.is-preview .ike-center { height: calc(100svh - 108px); }
+  .ike-room.is-preview .ike-workspace { min-height: 0; }
+}
+@media (max-width: 370px) {
+  .ike-wordmark { font-size: 19px; letter-spacing: 2px; }
+  .ike-header { padding: 0 10px; }
+  .ike-toolbar button { width: 28px; padding: 6px; }
+  .ike-history button { width: 24px; }
+  [data-scene='ikebana'] .scene-tabs button { font-size: 8px; padding: 0 3px; }
+}
+
+/* Keep five destinations reachable on the older scenes, including small phones. */
+@media (max-width: 700px) {
+  [data-scene]:not([data-scene='ikebana']) .scene-tabs { width: max-content; max-width: calc(100vw - 16px); }
+  [data-scene]:not([data-scene='ikebana']) .scene-tabs button { min-width: 0; padding: 6px 9px; gap: 4px; font-size: 9px; }
+}
+@media (max-width: 370px) {
+  [data-scene]:not([data-scene='ikebana']) .scene-tabs button { padding: 6px; gap: 3px; font-size: 8px; }
+  [data-scene]:not([data-scene='ikebana']) .scene-tabs button > span { font-size: 14px; }
+  [data-scene]:not([data-scene='ikebana']) .tab-cone { width: 12px; }
+}

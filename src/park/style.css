@@ -1,0 +1,87 @@
+.park-room{position:relative;width:100%;height:100svh;overflow:hidden;background:#625587;color:#f7dfd0;font-family:Arial,'Noto Sans KR',sans-serif}
+[data-scene='park'] .scene-tabs{top:24px;background:#302b50e8;border-color:#b997b447;box-shadow:0 4px 25px #1d193c33}
+[data-scene='park'] .scene-tabs button{color:#d5c4dc}
+[data-scene='park'] .scene-tabs button[aria-selected='true']{background:#ba6968;color:#fff1dc}
+.park-stage,.park-labels{position:absolute;inset:0}.park-stage canvas{outline:none}.park-labels{pointer-events:none;overflow:hidden;z-index:3}
+.park-header{position:absolute;top:112px;left:38px;right:38px;display:flex;align-items:flex-start;justify-content:space-between;z-index:5;pointer-events:none}
+.park-title>span{font-size:9px;letter-spacing:.19em;color:#e0b5cc}.park-title h1{font-size:31px;font-weight:700;letter-spacing:-.06em;margin:8px 0 12px;line-height:1.1}.park-flower{font-family:Georgia,serif;font-size:25px;color:#edaa91;display:inline-block;vertical-align:middle;margin-left:12px}
+.park-presence{display:flex;align-items:center;gap:7px;background:#fff0dfed;border:1px solid #e2b9ba;border-radius:20px;padding:7px 11px;font-size:10px;width:max-content}
+.park-presence i{width:5px;height:5px;border-radius:50%;background:#c6a7b6}.is-connected .park-presence i{background:#d48b6c}.park-people{border-left:1px solid #dfb9bb;padding-left:7px;font-weight:600}
+.park-tools{display:flex;gap:7px;pointer-events:auto}.park-tools button{border:1px solid #dab0b8;background:#fff0dfe8;color:#855c78;border-radius:20px;font-size:10px;padding:9px 13px;cursor:pointer}
+.park-tools .park-exit{background:#e9cfdaeb;color:#906582}
+.park-entry{position:absolute;inset:0;display:grid;place-items:center;z-index:9;background:#30274938;backdrop-filter:blur(3px)}
+.park-entry-card{width:min(330px,calc(100vw - 40px));padding:28px 30px 22px;background:#fff0e4f5;border:1px solid #dfb9bc;box-shadow:0 20px 80px #20163140;border-radius:22px;display:flex;flex-direction:column;box-sizing:border-box}
+.park-entry-mark{font:32px Georgia,serif;text-align:center;color:#be7b89}.park-entry-card h2{font-size:22px;letter-spacing:-.05em;font-weight:600;text-align:center;margin:8px 0 27px}
+.park-entry-card label,.park-invite-dialog label{font-size:11px;color:#a0778b;margin-bottom:8px}
+.park-entry-card input{font:14px Arial,sans-serif;background:#f2e0df;border:1px solid #e0bfc5;border-radius:9px;padding:13px 12px;color:#78556f;outline-color:#bf8695}
+.park-enter{display:flex;justify-content:center;gap:25px;align-items:center;font-size:13px;font-weight:600;margin-top:12px;border:0;border-radius:9px;padding:14px;background:#b7676b;color:#fff0e0;cursor:pointer}.park-enter:disabled{opacity:.5;cursor:wait}
+.park-entry-card>p{font-size:10px;text-align:center;color:#ad8a99;margin:16px 0 0}.park-entry-error{color:#b56770;font-size:11px;line-height:1.6;text-align:center;margin-top:8px}
+.park-loading{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);z-index:10;font-size:12px;background:#fff0e3;padding:15px 22px;border-radius:12px;box-shadow:0 10px 50px #241a3b30;text-align:center}
+.park-name{position:absolute;top:0;left:0;white-space:nowrap;padding:5px 12px;border-radius:20px;background:#fff1e4f2;border:1px solid #e8c6c9;font-size:10px;line-height:1.1;color:#8b607c;box-shadow:0 2px 4px #21193215;will-change:transform}
+.park-name.is-me{color:#ae636f;border-color:#d59ba7;font-weight:600}
+.park-ride-strip{position:absolute;bottom:27px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:5;background:#f9e2d9ed;padding:7px;border-radius:25px;border:1px solid #d9afb9;box-shadow:0 7px 25px #201a3928}
+.park-ride-strip button{display:flex;align-items:center;gap:8px;white-space:nowrap;border:1px solid transparent;border-radius:18px;background:transparent;padding:10px 13px;color:#926f89;font-size:11px;cursor:pointer}
+.park-ride-strip button[aria-pressed='true']{background:#fff2e4;border-color:#ddbac1;box-shadow:0 2px 8px #311b3e15}.park-ride-number{font-size:9px;background:var(--ride-color);width:20px;height:20px;border-radius:50%;display:grid;place-items:center;color:#76546b}.park-ride-strip small{font-size:9px;opacity:.6}
+.park-boarding{position:absolute;bottom:110px;right:30px;z-index:5;background:#fff0e3f5;border:1px solid #dcb7c2;border-radius:17px;box-shadow:0 7px 25px #27173335;padding:17px 18px;display:flex;flex-direction:column;min-width:150px;text-align:center}
+.park-nearby{font-size:9px;color:#aa8196;letter-spacing:.03em}.park-ride-name{font-size:17px;letter-spacing:-.04em;margin-top:6px;font-weight:600}.park-board{border:0;border-radius:9px;background:#b7676b;color:#fff0e3;font-size:12px;padding:12px 25px;margin-top:14px;cursor:pointer}.park-board:disabled{background:#ecd7d9;color:#b694a8;cursor:default}.park-boarding-note{font-size:9px;color:#b68e9f;margin-top:9px}
+.park-joystick{position:absolute;z-index:5;bottom:27px;left:30px;display:flex;align-items:center;flex-direction:column;gap:8px;user-select:none}.park-stick-base{position:relative;width:100px;height:100px;border-radius:50%;border:2px solid #ffe0cf;background:#55405f99;box-shadow:inset 0 0 0 7px #795c7d60,0 5px 20px #21163430;touch-action:none;cursor:grab}.park-stick-hint{position:absolute;top:5px;left:50%;transform:translateX(-50%);color:#d9a9b6;font-size:13px}.park-stick-knob{position:absolute;left:50%;top:50%;width:43px;height:43px;transform:translate(-50%,-50%);border:4px solid #ffe7d6;background:#cf8b83;border-radius:50%;box-shadow:0 3px 5px #26183a45;pointer-events:none}.park-joystick>span{font-size:9px;color:#dec0cf}
+.park-key-guide{position:absolute;bottom:49px;right:33px;z-index:4;display:flex;gap:3px;align-items:center}.park-key-guide>span{font-size:11px;border:1px solid #b08aa460;border-radius:4px;background:#3f3357ad;padding:5px 7px;color:#dec1d2}.park-key-guide>span.is-down{background:#bf7d7b;color:#fff0d8}.park-key-guide small{margin-left:7px;color:#ddbdcd;font-size:9px}
+.park-message{position:absolute;left:50%;bottom:110px;transform:translateX(-50%);background:#fff0e4;border:1px solid #ddbec8;border-radius:12px;padding:12px 20px;font-size:11px;z-index:12;box-shadow:0 5px 25px #27193638;max-width:80vw;text-align:center}
+.park-invite-dialog{border:1px solid #d8b2c0;border-radius:20px;padding:30px;background:#fff0e3;color:#78526d;width:min(355px,calc(100vw - 35px));box-sizing:border-box}.park-invite-dialog::backdrop{background:#211a4266;backdrop-filter:blur(5px)}.park-invite-close{position:absolute;top:15px;right:15px;border:0;background:none;color:#aa829b;cursor:pointer;font-size:24px;width:30px;height:30px}.park-invite-dialog h2{font-size:21px;letter-spacing:-.06em;margin:3px 0 14px}.park-invite-dialog p{font-size:11px;line-height:1.6;color:#b28b9e}.park-invite-dialog label{display:block;margin-top:22px}.park-invite-dialog input,.park-addresses{box-sizing:border-box;width:100%;border:1px solid #dec2cb;border-radius:7px;background:#f1dfdf;color:#916981;padding:11px;font-size:11px}.park-addresses{margin-top:7px}.park-copy{width:100%;padding:12px;background:#b6676d;color:#fff0de;border:0;border-radius:7px;margin-top:12px;cursor:pointer;font-size:12px}
+.park-room button:focus-visible{outline:2px solid #f4c995;outline-offset:3px}
+@media(max-width:1000px){.park-key-guide{display:none}.park-header{left:24px;right:24px}.park-ride-strip button{gap:5px;padding:9px 10px}.park-boarding{right:24px;bottom:115px;min-width:137px}}
+@media(max-width:700px){
+ [data-scene='park'] .scene-tabs{top:20px}.park-header{top:89px;left:20px;right:20px}.park-title>span{font-size:7px;letter-spacing:.12em}.park-title h1{font-size:25px;margin:6px 0 10px}.park-flower{font-size:20px}.park-presence{padding:6px 8px;font-size:8px;gap:5px}.park-tools{flex-wrap:wrap;justify-content:flex-end;gap:4px;max-width:150px}.park-tools button{font-size:9px;padding:8px 10px}
+ .park-ride-strip{top:202px;bottom:auto;width:max-content;max-width:calc(100vw - 30px);gap:1px;padding:5px}.park-ride-strip button{font-size:10px;padding:7px 8px;gap:5px}.park-ride-number{width:17px;height:17px;font-size:8px}.park-ride-strip small{font-size:8px}
+ .park-boarding{bottom:24px;right:19px;padding:13px 14px;min-width:130px;border-radius:16px}.park-nearby{font-size:8px}.park-ride-name{font-size:15px}.park-board{font-size:11px;padding:11px 24px;margin-top:10px}.park-boarding-note{font-size:8px;margin-top:7px}
+ .park-joystick{bottom:27px;left:20px}.park-stick-base{width:94px;height:94px}.park-message{bottom:190px;width:max-content;max-width:76vw}.park-name{font-size:9px;padding:4px 9px}.park-entry-card{margin-top:90px;padding:25px 26px 20px}.park-entry-card h2{font-size:21px;margin-bottom:23px}
+}
+@media(max-width:360px){.park-ride-strip button{padding:7px 6px;gap:4px}.park-ride-strip small{display:none}.park-tools{max-width:125px}.park-title>span{font-size:6px}}
+@media(max-height:620px){.park-header{top:80px}.park-ride-strip{top:auto;bottom:15px}.park-boarding{bottom:90px;right:16px}.park-joystick{bottom:20px;left:16px}.park-entry-card{margin-top:75px;padding:15px 25px}.park-entry-mark{display:none}.park-entry-card h2{margin-top:0;margin-bottom:16px}.park-entry-card>p{margin-top:10px}}
+
+.park-entry-card,.park-boarding,.park-invite-dialog,.park-ride-strip,.park-loading,.park-message{color:#78536d}
+.park-title h1{text-shadow:0 2px 14px #38254933}.park-presence{color:#8b607b}
+
+.park-tools button[aria-pressed='true']{background:#b7676b;color:#fff0e0}
+.park-tools button:disabled{opacity:.45;cursor:default}
+
+
+
+
+.park-look-hint{position:absolute;bottom:102px;left:50%;transform:translateX(-50%);font-size:11px;color:#fff0e3;background:#302b50ba;border-radius:20px;padding:9px 15px;pointer-events:none;white-space:nowrap}
+@media(max-width:700px){.park-look-hint{bottom:245px}.park-tools{max-width:167px}.park-tools button{padding:8px}.park-title>span{max-width:130px;display:block;line-height:1.5}}
+@media(max-height:620px){.park-look-hint{bottom:85px}}
+
+/* Daytime castle park palette. */
+.park-room{background:#b9dcee;color:#526a8b}
+[data-scene='park'] .scene-tabs{background:#fff8edf2;border-color:#e7cbd7;box-shadow:0 4px 24px #849ab32a}
+[data-scene='park'] .scene-tabs button{color:#847698}
+[data-scene='park'] .scene-tabs button[aria-selected='true']{background:#7f9fd1;color:white}
+.park-title>span,.park-title h1{color:#526d9a;text-shadow:0 2px 8px #ffffffbb}
+.park-presence{background:#fff9ed;color:#72809c;border-color:#d4dce7}
+.park-tools button{background:#fffaf2;color:#7185aa;border-color:#d3dbe7}
+.park-tools button[aria-pressed='true']{background:#87a4d4;color:white}
+.park-stick-base{background:#b5c9e5aa;border-color:white;box-shadow:inset 0 0 0 7px #dce8f677}.park-stick-knob{background:#93b2d8;border-color:#fffaf1}.park-joystick>span{color:#637c9f}
+.park-gift{position:absolute;left:38px;top:230px;z-index:5;font-size:11px;background:#fff8ecf5;border:1px solid #e8cfaa;border-radius:20px;padding:9px 13px;color:#927146}
+.park-cup-help{max-width:225px;margin-top:8px;border-top:1px solid #e3cdd6;padding-top:5px}.park-cup-help p{font-size:10px;line-height:1.7;color:#876f89}.park-cup-help kbd{font:inherit;font-weight:700;padding:2px 4px;border:1px solid #cfbacc;border-radius:4px}
+.park-boost{border:0;border-radius:12px;background:#84a5d7;color:white;padding:12px;font-size:12px;cursor:pointer;touch-action:none;user-select:none}.park-boost[aria-pressed='true']{background:#b879ac;transform:scale(.97)}.park-speed{display:block;margin-top:5px;font-size:11px;color:#8a73aa}
+.park-key-guide>span{background:#fff8ed;color:#7185aa;border-color:#d3dbe7}.park-key-guide small{color:#7185aa}
+.park-look-hint{background:#fff8efeb;color:#647ba0;font-size:10px}
+@media(max-width:700px){.park-gift{left:20px;top:174px;font-size:9px;padding:6px 9px}.park-cup-help{max-width:165px}.park-cup-help p{font-size:9px}.park-look-hint{bottom:345px;max-width:85vw;white-space:normal;text-align:center}.park-boarding:has(.park-cup-help:not([hidden])){max-width:165px;padding:12px}.park-boost{font-size:11px;padding:10px}.park-title>span{max-width:140px}}
+@media(max-height:620px){.park-gift{top:185px}.park-cup-help p{font-size:9px;margin:5px 0}.park-boarding{bottom:80px}}
+
+.park-name::before{content:'';display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:#39ac69;box-shadow:0 0 0 2px #ffffffb3;vertical-align:middle}
+.park-name.is-npc::before{background:#969ba3}
+.park-speech{position:absolute;bottom:calc(100% + 7px);left:50%;transform:translateX(-50%);padding:8px 12px;max-width:200px;width:max-content;white-space:normal;overflow-wrap:anywhere;border-radius:13px;background:#fffef4;color:#52617c;box-shadow:0 3px 12px #27364b22;font-size:12px;line-height:1.4}
+.park-chat{position:absolute;z-index:7;left:30px;bottom:175px;width:270px;max-width:calc(100vw - 40px);border:1px solid #d2dce8;border-radius:15px;background:#fffaf2f5;color:#617494;box-shadow:0 4px 18px #596c8422}
+.park-chat summary{padding:12px 15px;cursor:pointer;font-size:12px;list-style:none}.park-chat-count{float:right;font-size:10px}.park-chat-log{max-height:170px;overflow:auto;padding:0 13px;overscroll-behavior:contain}.park-chat-log>div{font-size:11px;line-height:1.5;padding:5px 0;overflow-wrap:anywhere}.park-chat-log strong{display:block;color:#487f65}.park-chat-log strong::before{content:'●';font-size:8px;margin-right:5px}.park-chat-form{display:flex;gap:5px;padding:10px}.park-chat-input{min-width:0;flex:1;border:1px solid #cfdae8;background:white;border-radius:7px;padding:9px;font:12px Arial;color:#52617c}.park-chat-form button{border:0;background:#7d9fcf;color:white;border-radius:7px;padding:7px 10px;cursor:pointer}.park-chat-error{font-size:10px;padding:0 10px;margin:0 0 8px;color:#a85968}
+.park-lighting{position:absolute;top:275px;left:38px;font-size:10px;color:#7185aa;z-index:5}
+.park-room[data-lighting='night'] .park-title h1,.park-room[data-lighting='night'] .park-title>span{color:#fff1d6;text-shadow:0 2px 8px #181c40}.park-room[data-lighting='night'] .park-lighting{color:#ffdfac}
+@media(max-width:700px){.park-chat{left:19px;bottom:175px;width:155px}.park-chat[open]{bottom:345px;width:calc(100vw - 38px)}.park-chat-log{max-height:125px}.park-lighting{top:253px;left:20px;background:#fff8efdd;border-radius:12px;padding:5px 8px}.park-chat-input{font-size:16px}}
+
+.park-shop-open{position:absolute;z-index:6;left:38px;top:305px;border:1px solid #e2bd9c;background:#fff3dc;color:#91677a;border-radius:20px;padding:11px 15px;cursor:pointer}
+.park-shop-dialog{position:fixed;width:min(390px,calc(100vw - 35px));box-sizing:border-box;border:1px solid #e1bec4;border-radius:24px;background:#fff7e9;color:#825f75;padding:30px;text-align:center;box-shadow:0 20px 80px #24335044}.park-shop-dialog::backdrop{background:#28354b66;backdrop-filter:blur(4px)}.park-shop-close{position:absolute;right:14px;top:12px;border:0;background:none;font-size:25px;color:#95768b;cursor:pointer}.park-shop-speaker{font-size:11px;color:#ac8590}.park-shop-dialog h2{font-size:24px;margin:15px 0}.park-shop-reply{font-size:12px;line-height:1.7;min-height:40px}.park-snack-options{display:flex;gap:12px;margin-top:20px}.park-snack-options button{flex:1;display:flex;flex-direction:column;gap:9px;align-items:center;background:#f8e7df;border:1px solid #e7c6c8;border-radius:16px;padding:20px 8px;color:#856478;font-size:15px;cursor:pointer}.park-snack-options button:hover{background:#f1d3d9}.park-snack-options span{font-size:35px}.park-snack-options small{font-size:10px;opacity:.7}.park-shop-done{margin-top:12px;border:0;background:#8da8d3;color:white;border-radius:12px;padding:12px 30px;cursor:pointer}
+@media(max-width:700px){.park-shop-open{left:20px;top:290px;font-size:10px;padding:9px 12px}}
+
+.park-tools .park-music{min-width:83px}.park-tools .park-music[aria-pressed='true']{background:#fff4da;color:#997743}
+@media(max-width:700px){.park-tools{max-width:178px}.park-tools .park-music{min-width:75px;font-size:9px}.park-presence{max-width:145px}.park-chat{bottom:175px}}
