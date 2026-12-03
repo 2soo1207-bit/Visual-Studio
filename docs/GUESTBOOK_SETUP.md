@@ -5,7 +5,7 @@
 ## 완료된 것 / 직접 진행할 것
 
 - 완료: 이름·내용 입력, 포스트잇 카드, 저장 성공 직후 추가, 다른 방문자의 새 글 실시간 수신, 이전 메모 불러오기, 오류·재시도·입력 유지, 모바일 화면.
-- 완료: 공개용 키 설정, 비밀 키의 빌드 차단, 읽기·작성만 허용하는 SQL과 Realtime 설정 파일.
+- 완료: 공개용 키 설정, 비밀 키의 번들 포함 차단, 읽기·작성만 허용하는 SQL과 Realtime 설정 파일.
 - 직접 진행: 본인 Supabase 프로젝트에서 SQL 실행, URL·공개용 키 입력, 기존 GitHub Pages 방식으로 재빌드·배포.
 - 이 작업에서는 실제 Supabase에 접속하거나 SQL을 실행하지 않았습니다. 실제 프로젝트 저장·기기 간 동기화는 연결 후 아래 5단계로 확인하세요.
 
@@ -37,7 +37,7 @@
 2. **Settings → API Keys**에서 `sb_publishable_...` 형태의 **Publishable key**를 복사합니다. 기존 **Legacy anon key**도 지원합니다.
 3. **Secret key (`sb_secret_...`), `service_role`, DB 비밀번호는 사용하지 마세요.**
 
-Publishable/anon 키는 브라우저용 공개 키라 배포된 JavaScript에서도 보입니다. GitHub Secrets에 넣어도 빌드 후 공개됩니다. 데이터 보호는 위의 DB 권한과 RLS가 담당합니다. 이 프로젝트는 개발·빌드 시작 시 잘못된 연결 값과 비밀 키를 차단합니다. [Supabase 공식 API 키 안내](https://supabase.com/docs/guides/getting-started/api-keys).
+Publishable/anon 키는 브라우저용 공개 키라 배포된 JavaScript에서도 보입니다. GitHub Secrets에 넣어도 빌드 후 공개됩니다. 데이터 보호는 위의 DB 권한과 RLS가 담당합니다. 이 프로젝트는 개발·빌드 시 잘못된 연결 값과 비밀 키를 빈 값으로 대체하여 브라우저에 전달하지 않습니다. [Supabase 공식 API 키 안내](https://supabase.com/docs/guides/getting-started/api-keys).
 
 ## 3. 내 PC에 연결하기
 
@@ -67,33 +67,17 @@ npm run dev
 
 ## 4. 현재 GitHub Pages에 반영하기
 
-기존 저장소·도메인·배포 워크플로를 유지하세요. 현재 폴더에는 `.github/workflows`와 Git 저장소 정보가 없어 배포 설정을 임의로 만들거나 교체하지 않았습니다.
+이 프로젝트에는 `.github/workflows/deploy-pages.yml` 자동 배포 워크플로가 준비되어 있습니다. 전체 과정은 [GitHub Pages 설정 가이드](GITHUB_PAGES.md)에 정리했습니다.
 
-### GitHub Actions로 빌드하는 경우
+### GitHub Actions 자동 배포
 
-1. 실제 배포에 사용하는 GitHub 저장소를 엽니다.
-2. **Settings → Secrets and variables → Actions → Secrets → New repository secret**에서 두 항목을 등록합니다.
+1. 배포 저장소 **Settings → Pages → Source**에서 **GitHub Actions**를 선택합니다.
+2. **Settings → Secrets and variables → Actions → Secrets**에 `VITE_SUPABASE_URL`과 `VITE_SUPABASE_PUBLISHABLE_KEY`를 등록합니다. Legacy anon 키라면 두 번째 이름은 `VITE_SUPABASE_ANON_KEY`입니다.
+3. 소스와 워크플로를 저장소 루트에 반영하고 `main`에 push합니다. 워크플로가 실제 Pages 경로와 Supabase 값을 Build 단계에 전달합니다.
+4. **Actions → Deploy to GitHub Pages**의 Build·Deploy 성공 후 공개 주소로 접속합니다.
+5. 이후 `main`에 push하면 자동 배포됩니다. Secret을 바꿨다면 **Run workflow**로 재빌드·배포합니다.
 
-   | Name | Secret 값 |
-   | --- | --- |
-   | `VITE_SUPABASE_URL` | 본인 Project URL |
-   | `VITE_SUPABASE_PUBLISHABLE_KEY` | 본인 Publishable key |
-
-3. 기존 `.github/workflows/…yml`에서 `npm run build`를 실행하는 **Build 단계**에 `env`만 추가합니다. 기존 빌드 명령의 `--base` 등 옵션은 그대로 유지합니다.
-
-   ```yaml
-   - name: Build
-     run: npm run build
-     env:
-       VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
-       VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
-   ```
-
-   Legacy anon 키라면 Secret과 `env` 변수 이름 모두 `VITE_SUPABASE_ANON_KEY`로 바꿉니다.
-
-4. 변경 소스, `package.json`, `package-lock.json`, `.env.example`, SQL 파일을 기존 배포 저장소에 반영합니다. `.env.local`은 올리지 않습니다.
-5. 기존 workflow를 다시 실행하거나 기존 배포 브랜치에 push합니다. **Secret만 추가하고 재빌드하지 않으면 현재 배포본에는 반영되지 않습니다.**
-6. Actions 배포가 성공하면 기존 사이트를 새로고침합니다.
+현재 워크플로에 Supabase 변수가 이미 연결되어 있으므로 Build 단계의 YAML을 추가로 수정할 필요는 없습니다. Secrets가 없어도 배포는 진행되며 방명록은 연결 준비 안내를 표시합니다. 기존 SQL을 실행했다면 배포를 위해 다시 실행할 필요는 없습니다.
 
 ### PC에서 빌드한 파일을 배포하는 경우
 
@@ -101,7 +85,7 @@ npm run dev
 2. `npm run build`를 실행합니다. 기존에 별도 빌드 옵션을 썼다면 유지합니다.
 3. 생성된 `dist` 폴더 내용을 현재와 동일한 GitHub Pages 배포 방식으로 업로드합니다.
 
-`VITE_` 값은 **빌드 시점**에 JavaScript에 들어갑니다. 배포된 `dist` 옆에 `.env`를 추가하는 방식으로는 연결되지 않습니다. GitHub Pages는 정적 파일만 제공합니다. 기존에 정상 작동하던 Vite `base`·커스텀 도메인 설정을 유지하세요. [Vite 공식 정적 배포 안내](https://vite.dev/guide/static-deploy).
+`VITE_` 값은 **빌드 시점**에 JavaScript에 들어갑니다. 배포된 `dist` 옆에 `.env`를 추가하는 방식으로는 연결되지 않습니다. GitHub Pages는 정적 파일만 제공합니다. 자동 배포는 GitHub Pages의 실제 경로를 읽어 Vite `base`를 설정하며, 일반 로컬 빌드는 상대 경로를 사용합니다. [Vite 공식 정적 배포 안내](https://vite.dev/guide/static-deploy).
 
 주소는 **기존사이트주소 + `#guestbook`**입니다.
 
@@ -128,7 +112,7 @@ https://기존커스텀도메인/#guestbook
 | 증상 | 확인할 내용 |
 | --- | --- |
 | “연결을 준비 중입니다” | 두 환경 변수가 dev/build 환경에 들어갔는지, 수정 후 재시작·재빌드했는지 확인 |
-| dev/build가 Supabase 설정 오류로 중단 | HTTPS Project URL인지, publishable/anon 키인지 확인. 예제 값을 실제 값으로 교체 |
+| 방명록이 비활성 상태 | HTTPS Project URL인지, publishable/anon 키인지 확인. 예제 값을 실제 값으로 교체한 뒤 재배포 |
 | 읽기·저장 실패 / 401·403 | URL과 키가 같은 프로젝트인지, 프로젝트가 일시정지되지 않았는지, SQL 전체 실행·RLS·권한·Data API 확인 |
 | 테이블 없음 / schema cache 오류 | 올바른 프로젝트에서 SQL을 실행했는지 확인 |
 | 다른 기기에 즉시 안 보임 | publication·SELECT 정책 확인. 광고 차단기·네트워크의 WebSocket 차단 확인. 15초 후에도 안 보이면 읽기 설정 확인 |

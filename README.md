@@ -2,6 +2,8 @@
 
 Vite의 공식 `vanilla-ts` 템플릿으로 생성한 프레임워크 없는 웹 프로젝트입니다.
 
+**GitHub Pages 자동 배포:** [설정 가이드](docs/GITHUB_PAGES.md). `main` push 시 `.github/workflows/deploy-pages.yml`이 테스트·빌드·경로 검사를 거쳐 배포합니다. 로컬 검증은 `npm run build` 후 `npm run check:pages`로 실행합니다.
+
 사이트 첫 화면과 상단 예제 선택 메뉴의 첫 번째 항목은 **방명록**입니다. 별도 해시 없이 접속하면 Supabase 포스트잇 방명록 예제가 열리며 `#guestbook`으로도 이동할 수 있습니다. 밤하늘은 두 번째 항목과 `#night`에서 열립니다. **연결·SQL 실행·기존 GitHub Pages 재배포 방법은 [방명록 설정 가이드](docs/GUESTBOOK_SETUP.md)에 단계별로 정리했습니다.**
 
 상단의 `밤하늘` / `뽁뽁이` / `스마일 구` / `아이스크림` / `IKEBANA` / `타자 게임` / `인형뽑기` / `놀이공원` / `테트리스` / `WaterTouch` / `Cotton Candy` / `Flower & Leaf` / `Christmas` / `고무 인간` / `MineCraft` 선택창으로 열다섯 가지 인터랙티브 페이지를 전환할 수 있습니다.

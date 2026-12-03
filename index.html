@@ -9,6 +9,19 @@
     <title>바이브코딩 워크숍 · Night Canvas</title>
   </head>
   <body>
+    <div id="boot-status" role="status" style="position:fixed;inset:0;z-index:100;background:#0b1323;color:#dce0e7;display:grid;place-content:center;text-align:center;padding:24px;font-family:system-ui,sans-serif;line-height:1.8">
+      <h1 style="font-size:24px">NIGHT CANVAS</h1>
+      <p id="boot-message">화면을 준비하고 있습니다.</p>
+      <a href="./" style="color:#d8c79e">새로고침</a>
+    </div>
+    <script>
+      window.addEventListener('error', function (event) {
+        var message = document.getElementById('boot-message');
+        if (message && (event.error || event.target instanceof HTMLScriptElement)) {
+          message.textContent = '화면을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.';
+        }
+      }, true);
+    </script>
     <div id="app"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>

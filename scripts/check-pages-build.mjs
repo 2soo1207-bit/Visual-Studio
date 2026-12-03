@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { readFile, readdir, stat } from 'node:fs/promises'
-import { resolve, relative, dirname, join } from 'node:path'
+import { resolve, relative, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const project = fileURLToPath(new URL('../', import.meta.url))
@@ -22,7 +22,7 @@ async function asset(url, from = root) {
   return { file, url: target }
 }
 
-for (const match of html.matchAll(/(?:src|href)="([^"]+)"/g)) await asset(match[1])
+for (const match of html.matchAll(/<(?:script|link)\b[^>]*(?:src|href)="([^"]+)"/g)) await asset(match[1])
 const cssFiles = (await readdir(join(output, 'assets'))).filter(name => name.endsWith('.css'))
 for (const file of cssFiles) {
   const css = await readFile(join(output, 'assets', file), 'utf8')
