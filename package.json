@@ -7,7 +7,8 @@
     "dev": "vite",
     "setup:https": "node scripts/setup-https.mjs",
     "build": "tsc && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "check:pages": "node tests/pages.test.mjs && node scripts/check-pages-build.mjs"
   },
   "devDependencies": {
     "@types/three": "^0.186.0",
